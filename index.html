@@ -1,0 +1,777 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Can Foundation | Empowering Women, Changing Lives</title>
+<meta name="description" content="She Can Foundation: Empowering women and transforming lives. Join us in making a difference through our registered NGO under the Indian Society Act.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rose: #C94070;
+    --rose-dark: #8B1A3E;
+    --rose-light: #F5D0DE;
+    --rose-pale: #FDF0F5;
+    --gold: #D4A843;
+    --gold-light: #F5E8C0;
+    --ink: #1A0A10;
+    --muted: #7A4560;
+    --faint: #F9F2F6;
+    --white: #fff;
+    --serif: 'Playfair Display', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 2.5rem;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rose-light);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(201,64,112,.13); }
+  .nav-brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+  .nav-logo {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+  }
+  .nav-name { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: var(--rose-dark); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: .88rem; font-weight: 500; color: var(--muted);
+    transition: color .2s; letter-spacing: .02em;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    background: var(--rose) !important; color: #fff !important;
+    padding: .45rem 1.25rem; border-radius: 2rem;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--rose-dark) !important; transform: scale(1.04) !important; }
+  .nav-toggle {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--rose-dark); border-radius: 2px; transition: all .3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 8rem 4rem 5rem; gap: 3rem;
+    background: var(--rose-pale); position: relative; overflow: hidden;
+  }
+  #home::before {
+    content: ''; position: absolute; right: -120px; top: -120px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, var(--rose-light) 0%, transparent 70%);
+    opacity: .55; pointer-events: none;
+  }
+  #home::after {
+    content: ''; position: absolute; left: -70px; bottom: -70px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
+    opacity: .45; pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: var(--gold-light); color: #8B5E00;
+    font-size: .78rem; font-weight: 700; padding: .35rem .95rem;
+    border-radius: 2rem; margin-bottom: 1.4rem;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.5rem);
+    line-height: 1.14; color: var(--ink); margin-bottom: 1.2rem; font-weight: 900;
+  }
+  .hero-title em { color: var(--rose); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+    max-width: 490px; margin-bottom: 2.2rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rose); color: #fff; border: none;
+    padding: .85rem 2.1rem; border-radius: 2rem;
+    font-family: var(--sans); font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--rose);
+    border: 1.5px solid var(--rose); padding: .8rem 1.85rem; border-radius: 2rem;
+    font-family: var(--sans); font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--rose); color: #fff; transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.2rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--rose-light);
+  }
+  .stat { text-align: left; }
+  .stat-num { font-family: var(--serif); font-size: 1.75rem; font-weight: 700; color: var(--rose-dark); }
+  .stat-lbl { font-size: .76rem; color: var(--muted); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .hero-img { position: relative; z-index: 1; }
+  .hero-img-wrap {
+    border-radius: 2rem 2rem 6rem 2rem; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(201,64,112,.22);
+    aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--rose-light) 0%, var(--rose) 55%, var(--rose-dark) 100%);
+    position: relative;
+  }
+  .hero-inner-content { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+  .hero-quote {
+    position: absolute; bottom: -20px; left: -20px;
+    background: #fff; border-radius: 1rem; padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,.1); max-width: 220px;
+    border-left: 3px solid var(--rose);
+  }
+  .hero-quote p { font-size: .82rem; color: var(--ink); line-height: 1.5; font-style: italic; font-family: var(--serif); }
+  .hero-quote span { font-size: .72rem; color: var(--muted); font-weight: 600; display: block; margin-top: .4rem; }
+
+  /* ── MARQUEE ── */
+  .marquee-strip { background: var(--rose); padding: .75rem 0; overflow: hidden; }
+  .marquee-inner { display: flex; white-space: nowrap; animation: marquee 24s linear infinite; }
+  .marquee-inner span { color: #fff; font-size: .82rem; font-weight: 500; letter-spacing: .08em; padding: 0 2.5rem; opacity: .92; }
+  .marquee-inner span::after { content: '✦'; margin-left: 2.5rem; opacity: .55; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS BASE ── */
+  section { padding: 5.5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: .74rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--rose); margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.65rem);
+    font-weight: 800; line-height: 1.18; color: var(--ink); margin-bottom: 1.2rem;
+  }
+  .section-title em { color: var(--rose); font-style: italic; }
+  .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.82; max-width: 560px; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-img-box {
+    border-radius: 1rem 4rem 1rem 1rem;
+    background: linear-gradient(145deg, var(--rose-pale), var(--rose-light));
+    padding: 2.5rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    position: relative;
+  }
+  .about-icon-circle {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--rose); display: flex; align-items: center; justify-content: center;
+  }
+  .about-accent {
+    position: absolute; top: -18px; right: -18px;
+    background: var(--gold); color: #fff; font-family: var(--serif);
+    font-size: .75rem; font-weight: 700; width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; padding: .5rem;
+  }
+  .about-quote-text {
+    font-family: var(--serif); font-size: 1.08rem; color: var(--rose-dark);
+    text-align: center; font-style: italic; line-height: 1.65;
+  }
+  .about-badges { display: flex; gap: .85rem; margin-top: .5rem; }
+  .about-badge { text-align: center; flex: 1; padding: .8rem; background: #fff; border-radius: .75rem; }
+  .about-badge-icon { font-size: 1.4rem; }
+  .about-badge-lbl { font-size: .72rem; color: var(--muted); margin-top: .3rem; font-weight: 500; }
+  .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .pillar {
+    background: var(--rose-pale); border-radius: .75rem;
+    padding: 1.1rem; border-left: 3px solid var(--rose);
+  }
+  .pillar-icon { font-size: 1.35rem; margin-bottom: .4rem; }
+  .pillar h4 { font-size: .88rem; font-weight: 600; color: var(--ink); margin-bottom: .25rem; }
+  .pillar p { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── IMPACT ── */
+  #impact { background: var(--rose-dark); padding: 5.5rem 2rem; }
+  #impact .section-label { color: var(--gold); }
+  #impact .section-title { color: #fff; }
+  #impact .section-title em { color: var(--rose-light); }
+  .impact-intro { color: rgba(255,255,255,.6); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.75; font-weight: 300; }
+  .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .impact-card {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13);
+    border-radius: 1.25rem; padding: 2rem 1.5rem; text-align: center;
+    transition: transform .2s, background .2s;
+  }
+  .impact-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.14); }
+  .impact-num { font-family: var(--serif); font-size: 2.7rem; font-weight: 900; color: var(--gold); display: block; line-height: 1; }
+  .impact-lbl { font-size: .82rem; color: rgba(255,255,255,.7); margin-top: .55rem; letter-spacing: .04em; }
+
+  /* ── PROGRAMS ── */
+  #programs { background: var(--faint); }
+  .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .program-card {
+    background: #fff; border-radius: 1.25rem; padding: 2rem 1.5rem;
+    border: 1px solid var(--rose-light); transition: transform .2s, box-shadow .2s;
+  }
+  .program-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(201,64,112,.12); }
+  .program-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .program-card h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: .6rem; }
+  .program-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+  .program-tag {
+    display: inline-block; margin-top: 1rem; font-size: .72rem; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--rose);
+    background: var(--rose-pale); padding: .3rem .75rem; border-radius: 2rem;
+  }
+
+  /* ── QUOTE BANNER ── */
+  .quote-banner {
+    background: var(--rose-pale); padding: 4.5rem 2rem; text-align: center;
+    border-top: 1px solid var(--rose-light); border-bottom: 1px solid var(--rose-light);
+  }
+  .quote-banner blockquote {
+    font-family: var(--serif); font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+    color: var(--ink); max-width: 760px; margin: 0 auto;
+    line-height: 1.55; font-style: italic; font-weight: 400;
+  }
+  .quote-banner blockquote::before {
+    content: '\201C'; color: var(--rose); margin-right: .3rem;
+    font-size: 1.5em; line-height: 0; vertical-align: -.3em;
+  }
+  .quote-banner cite {
+    display: block; margin-top: 1.2rem; font-size: .84rem;
+    font-style: normal; color: var(--rose-dark); font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+
+  /* ── VOLUNTEER ── */
+  #volunteer { background: var(--white); }
+  .volunteer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .volunteer-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .v-card {
+    background: var(--faint); border-radius: 1rem; padding: 1.4rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    border: 1px solid var(--rose-light); transition: box-shadow .2s, transform .2s;
+  }
+  .v-card:hover { box-shadow: 0 8px 28px rgba(201,64,112,.11); transform: translateX(6px); }
+  .v-icon {
+    width: 46px; height: 46px; border-radius: .75rem;
+    background: var(--rose-pale); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.35rem;
+  }
+  .v-card h4 { font-size: .95rem; font-weight: 600; color: var(--ink); margin-bottom: .25rem; }
+  .v-card p { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+  .contact-info {
+    margin-top: 2rem; padding: 1.3rem; background: var(--rose-pale); border-radius: .85rem;
+  }
+  .contact-info p { font-size: .84rem; color: var(--muted); margin-bottom: .3rem; }
+  .contact-info p:last-of-type { margin-bottom: .8rem; }
+  .social-links { display: flex; gap: .85rem; margin-top: .2rem; }
+  .social-links a { font-size: .8rem; color: var(--rose); text-decoration: none; font-weight: 600; }
+  .social-links a:hover { text-decoration: underline; }
+  .vol-form {
+    background: var(--faint); border-radius: 1.5rem; padding: 2.5rem;
+    border: 1px solid var(--rose-light); box-shadow: 0 8px 40px rgba(201,64,112,.07);
+  }
+  .vol-form h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; color: var(--ink); margin-bottom: .4rem; }
+  .vol-form > p { font-size: .85rem; color: var(--muted); margin-bottom: 1.6rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); margin-bottom: .38rem; letter-spacing: .05em; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: .72rem 1rem; border: 1.5px solid var(--rose-light);
+    border-radius: .65rem; font-family: var(--sans); font-size: .9rem;
+    color: var(--ink); outline: none; transition: border-color .2s; background: #fff;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rose); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .btn-full {
+    width: 100%; background: var(--rose); color: #fff; border: none;
+    padding: .92rem; border-radius: .65rem; font-family: var(--sans);
+    font-size: .95rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .15s; margin-top: .5rem;
+  }
+  .btn-full:hover { background: var(--rose-dark); transform: translateY(-2px); }
+  .success-msg {
+    display: none; text-align: center; padding: 1.2rem;
+    background: var(--rose-pale); border-radius: .75rem;
+    color: var(--rose-dark); font-weight: 600; margin-top: 1rem;
+    border: 1px solid var(--rose-light); line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--ink); color: #fff; padding: 4.5rem 2rem 2rem; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; max-width: 1100px; margin: 0 auto;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .footer-brand p { font-size: .84rem; color: rgba(255,255,255,.5); line-height: 1.85; margin-top: .85rem; max-width: 280px; }
+  .footer-socials { display: flex; gap: .75rem; margin-top: 1.3rem; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; text-decoration: none; font-size: .8rem; font-weight: 700;
+    transition: background .2s;
+  }
+  .social-btn:hover { background: var(--rose); }
+  .footer-col h4 { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .65rem; }
+  .footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--rose-light); }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto; padding-top: 1.6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem; color: rgba(255,255,255,.32); flex-wrap: wrap; gap: .5rem;
+  }
+  .footer-bottom .heart { color: var(--rose-light); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up.delay-1 { transition-delay: .15s; }
+  .fade-up.delay-2 { transition-delay: .3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #home { grid-template-columns: 1fr; padding: 7rem 1.75rem 3.5rem; text-align: center; }
+    .hero-img { display: none; }
+    .hero-sub { margin: 0 auto 2.2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-side { display: none; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .volunteer-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: .75rem 1.4rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+  }
+  @media (max-width: 540px) {
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .about-pillars { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    #home { padding: 6rem 1.25rem 3rem; }
+    section { padding: 4rem 1.25rem; }
+    nav { padding: .7rem 1.1rem; }
+  }
+
+  /* Mobile nav drawer */
+  .mobile-nav {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26,10,16,.95); z-index: 200; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: #fff; text-decoration: none; font-size: 1.4rem;
+    font-family: var(--serif); font-weight: 700; transition: color .2s;
+  }
+  .mobile-nav a:hover { color: var(--rose-light); }
+  .mobile-nav-close {
+    position: absolute; top: 1.2rem; right: 1.4rem;
+    background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#programs" onclick="closeMobileNav()">Programs</a>
+  <a href="#impact" onclick="closeMobileNav()">Impact</a>
+  <a href="#volunteer" onclick="closeMobileNav()">Volunteer</a>
+  <a href="#volunteer" class="btn-primary" onclick="closeMobileNav()">Join Us</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">S</div>
+    <span class="nav-name">She Can Foundation</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#volunteer" class="nav-cta">Join Us</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="openMobileNav()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="home">
+  <div class="hero-text fade-up">
+    <div class="hero-badge">✦ Govt. Registered NGO — Indian Society Act, 1860</div>
+    <h1 class="hero-title">Together We Can <em>Change the World</em></h1>
+    <p class="hero-sub">She Can Foundation empowers women and transforms lives across communities globally — providing support, resources, and hope to those who need it most.</p>
+    <div class="hero-actions">
+      <a href="#volunteer" class="btn-primary">Volunteer With Us</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Women Supported</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-lbl">Communities</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-lbl">Years Active</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-img fade-up delay-1">
+    <div class="hero-img-wrap">
+      <div class="hero-inner-content">
+        <svg width="170" height="210" viewBox="0 0 170 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="85" cy="55" r="32" fill="rgba(255,255,255,0.45)"/>
+          <ellipse cx="85" cy="50" rx="20" ry="23" fill="rgba(255,255,255,0.7)"/>
+          <path d="M55 110 Q85 95 115 110" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M42 135 L55 165 Q58 178 68 178 L102 178 Q112 178 115 165 L128 135" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="rgba(255,255,255,0.18)" stroke-linejoin="round"/>
+          <circle cx="48" cy="16" r="5" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="122" cy="11" r="7" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="140" cy="40" r="3.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="20" cy="55" r="4" fill="rgba(255,255,255,0.25)"/>
+          <path d="M66 32 Q85 20 104 32" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+        </svg>
+        <p style="color:rgba(255,255,255,0.92);font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;margin-top:.75rem;line-height:1.5">"She believed she could,<br>so she did."</p>
+      </div>
+      <div class="hero-quote">
+        <p>"Every woman deserves the chance to thrive and succeed."</p>
+        <span>— Reeta Mishra, Founder</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Empowering Women</span><span>Education for All</span><span>Breaking Barriers</span><span>Skill Development</span><span>Community Support</span><span>Crisis Aid</span><span>Advocacy & Awareness</span><span>Global Vision, Local Action</span>
+    <span>Empowering Women</span><span>Education for All</span><span>Breaking Barriers</span><span>Skill Development</span><span>Community Support</span><span>Crisis Aid</span><span>Advocacy & Awareness</span><span>Global Vision, Local Action</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="about-img-box">
+          <div class="about-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <circle cx="22" cy="15" r="9" fill="rgba(255,255,255,0.9)"/>
+              <path d="M6 40 Q11 26 22 24 Q33 26 38 40" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+              <path d="M15 11 Q22 7 29 11" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" fill="none" stroke-dasharray="2 1.5"/>
+            </svg>
+          </div>
+          <p class="about-quote-text">"We don't ask for much — just help with what you can: money, skill, or your time."</p>
+          <div class="about-badges">
+            <div class="about-badge">
+              <div class="about-badge-icon">🏛️</div>
+              <div class="about-badge-lbl">Govt. Registered</div>
+            </div>
+            <div class="about-badge">
+              <div class="about-badge-icon">🌍</div>
+              <div class="about-badge-lbl">Global Reach</div>
+            </div>
+            <div class="about-badge">
+              <div class="about-badge-icon">💪</div>
+              <div class="about-badge-lbl">Women First</div>
+            </div>
+          </div>
+          <div class="about-accent">Est.<br>2019</div>
+        </div>
+      </div>
+
+      <div class="fade-up delay-1">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Global Vision, <em>Local Action</em></h2>
+        <p class="section-sub" style="margin-bottom:1.4rem">She Can Foundation is a non-governmental organization registered under the Indian Society Act, 1860. We provide support, resources, and training to women in communities across the globe — working with local organizations and governments to create effective, sustainable impact.</p>
+        <p style="font-size:.9rem;color:var(--muted);line-height:1.82;margin-bottom:2rem">Through advocacy and awareness initiatives, we amplify women's voices and champion their rights. We believe that with collective effort, there is no challenge too great to overcome — one woman, one community at a time.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">📚</div>
+            <h4>Education</h4>
+            <p>Skills training & literacy programs for underserved women.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🏥</div>
+            <h4>Health Support</h4>
+            <p>Connecting women to healthcare resources & awareness.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <h4>Crisis Aid</h4>
+            <p>Immediate support for women in vulnerable situations.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📢</div>
+            <h4>Advocacy</h4>
+            <p>Raising awareness of women's rights on a global scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IMPACT ══ -->
+<section id="impact">
+  <div class="container">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-label">Our Impact</div>
+      <h2 class="section-title">Numbers That <em>Matter</em></h2>
+      <p class="impact-intro">Every number here represents a story of resilience, transformation, and enduring hope.</p>
+    </div>
+    <div class="impact-grid fade-up delay-1">
+      <div class="impact-card">
+        <span class="impact-num">500+</span>
+        <div class="impact-lbl">Women Empowered</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">12+</span>
+        <div class="impact-lbl">Communities Reached</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">30+</span>
+        <div class="impact-lbl">Volunteers Worldwide</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">5+</span>
+        <div class="impact-lbl">Years of Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRAMS ══ -->
+<section id="programs">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our <em>Programs</em></h2>
+      <p class="section-sub" style="margin:0 auto">Tailored initiatives that address the real needs of women at every stage of their journey.</p>
+    </div>
+    <div class="programs-grid fade-up delay-1">
+      <div class="program-card">
+        <div class="program-icon">🌱</div>
+        <h3>Skill Development</h3>
+        <p>Practical vocational training equipping women with marketable skills to achieve financial independence and build sustainable livelihoods.</p>
+        <span class="program-tag">Livelihood</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📖</div>
+        <h3>Education Access</h3>
+        <p>Literacy programs and educational support removing barriers that prevent women from accessing quality learning opportunities.</p>
+        <span class="program-tag">Learning</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🛡️</div>
+        <h3>Safe Spaces</h3>
+        <p>Crisis intervention and safe spaces for women escaping dangerous or vulnerable situations, with counseling and rehabilitation support.</p>
+        <span class="program-tag">Safety</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<div class="quote-banner fade-up">
+  <blockquote>"Together, we can break down barriers and empower women. If we all do our part, there is no challenge too great to overcome — join us in creating a world where every woman thrives."</blockquote>
+  <cite>Reeta Mishra &mdash; Founder &amp; President, She Can Foundation</cite>
+</div>
+
+<!-- ══ VOLUNTEER ══ -->
+<section id="volunteer">
+  <div class="container">
+    <div class="volunteer-inner">
+      <div class="fade-up">
+        <div class="section-label">Get Involved</div>
+        <h2 class="section-title">Join Our <em>Team</em></h2>
+        <p class="section-sub" style="margin-bottom:2rem">Whether you bring time, expertise, or resources — there is a place for you in the She Can family. Every contribution transforms a life.</p>
+        <div class="volunteer-cards">
+          <div class="v-card">
+            <div class="v-icon">🕐</div>
+            <div>
+              <h4>Donate Your Time</h4>
+              <p>Give a few hours a week and make a lasting difference in a woman's life.</p>
+            </div>
+          </div>
+          <div class="v-card">
+            <div class="v-icon">🎓</div>
+            <div>
+              <h4>Share Your Skills</h4>
+              <p>Teach, mentor, or train women in your area of expertise.</p>
+            </div>
+          </div>
+          <div class="v-card">
+            <div class="v-icon">📣</div>
+            <div>
+              <h4>Spread Awareness</h4>
+              <p>Amplify our mission on social media and within your community.</p>
+            </div>
+          </div>
+          <div class="v-card">
+            <div class="v-icon">💛</div>
+            <div>
+              <h4>Make a Donation</h4>
+              <p>Financial contributions directly fund programs that change women's lives.</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info">
+          <p>📧 president@shecanfoundation.org</p>
+          <p>📞 +91-8283841830</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/_shecanfoundation_" target="_blank">Instagram ↗</a>
+            <a href="https://www.linkedin.com/company/shecanfoundation" target="_blank">LinkedIn ↗</a>
+            <a href="https://shecanfoundation.org" target="_blank">Website ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="vol-form fade-up delay-1">
+        <h3>Volunteer / Join Us</h3>
+        <p>Fill in your details and we'll reach out within 48 hours. Every role matters.</p>
+        <div id="vol-form-inner">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="f-name" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="f-email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="f-city" placeholder="Your city">
+          </div>
+          <div class="form-group">
+            <label>How would you like to help? *</label>
+            <select id="f-role">
+              <option value="">Select an option</option>
+              <option>Volunteer my time</option>
+              <option>Share my professional skills</option>
+              <option>Spread awareness / social media</option>
+              <option>Financial contribution / donation</option>
+              <option>Partner organization</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Brief Message (optional)</label>
+            <textarea id="f-msg" placeholder="Tell us a little about yourself or your skills..."></textarea>
+          </div>
+          <button class="btn-full" onclick="submitForm()">Join She Can Foundation →</button>
+        </div>
+        <div class="success-msg" id="success-msg">
+          🌸 Thank you for joining us!<br>We'll reach out to you within 48 hours.<br>Welcome to the She Can family!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.4rem">
+        <div class="nav-logo">S</div>
+        <span class="footer-brand-name">She Can Foundation</span>
+      </div>
+      <p>A government-registered NGO empowering women and transforming lives — one community at a time. Registered under the Indian Society Act, 1860.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/_shecanfoundation_" target="_blank" class="social-btn" title="Instagram">in</a>
+        <a href="https://www.linkedin.com/company/shecanfoundation" target="_blank" class="social-btn" title="LinkedIn">li</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Our Programs</a></li>
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:president@shecanfoundation.org">president@shecanfoundation.org</a></li>
+        <li><a href="tel:+918283841830">+91-8283841830</a></li>
+        <li><a href="https://shecanfoundation.org" target="_blank">shecanfoundation.org</a></li>
+        <li><a href="https://www.instagram.com/_shecanfoundation_" target="_blank">@_shecanfoundation_</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 She Can Foundation. All rights reserved.</span>
+    <span>Made with <span class="heart">♥</span> for women everywhere</span>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Intersection Observer — fade-up animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Mobile nav
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); document.body.style.overflow = ''; }
+
+  // Volunteer form submission
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const role = document.getElementById('f-role').value;
+    if (!name) { alert('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+    if (!role) { alert('Please select how you\'d like to help.'); return; }
+    document.getElementById('vol-form-inner').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+
+  // Smooth anchor scroll (for older browsers)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
